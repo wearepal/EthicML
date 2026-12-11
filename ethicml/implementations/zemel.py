@@ -154,7 +154,6 @@ def fit(train: DataTuple, flags: "ZemelArgs", seed: int) -> Model:
         approx_grad=True,
         maxfun=flags["maxfun"],
         maxiter=flags["max_iter"],
-        disp=verbose,
     )[0]
     w = learned_model[: flags["clusters"]]
     prototypes = learned_model[flags["clusters"] :].reshape((flags["clusters"], features_dim))

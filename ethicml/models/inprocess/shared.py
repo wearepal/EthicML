@@ -21,7 +21,7 @@ def settings_for_svm_lr(
     if C is None:
         match classifier:
             case ClassifierType.lr:
-                C = LogisticRegression().C  # type: ignore[attr-defined]
+                C = 1.0  # the default of LogisticRegression (newer scikit-learn says "deprecated")
             case ClassifierType.svm:
                 C = SVC().C  # type: ignore[attr-defined]
             case _:

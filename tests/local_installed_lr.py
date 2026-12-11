@@ -16,7 +16,7 @@ def main() -> None:
     args: InAlgoArgs = json.loads(sys.argv[1])
     assert args["mode"] == "run", "model doesn’t support the fit/predict split yet"
     train, test = np.load(Path(args["train"])), np.load(Path(args["test"]))
-    clf = LogisticRegression(solver="liblinear", random_state=888, multi_class="auto")
+    clf = LogisticRegression(solver="liblinear", random_state=888)
     clf.fit(train["x"], train["y"].ravel())
     predictions = clf.predict(test["x"])
     np.savez(Path(args["predictions"]), hard=predictions)
